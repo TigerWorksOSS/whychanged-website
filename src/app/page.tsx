@@ -56,7 +56,7 @@ function TerminalDemo() {
         <pre className={step === 2 ? "terminal-output terminal-output-result" : "terminal-output"}>{demoSteps[step].result}</pre>
         <p className="terminal-cursor"><span>$</span> <i /></p>
       </div>
-      <div className="terminal-foot"><span><i /> No account. No telemetry.</span><span>Illustrative CLI session</span></div>
+      <div className="terminal-foot"><span><i /> No account. CLI history stays local.</span><span>Illustrative CLI session</span></div>
     </section>
   );
 }
