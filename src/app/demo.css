@@ -1,0 +1,145 @@
+.hero {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4%;
+  align-items: center;
+  padding-block: clamp(72px, 9vw, 132px);
+}
+.hero h1 {
+  font-size: clamp(44px, 5.15vw, 66px);
+  letter-spacing: -0.066em;
+  font-weight: 570;
+  line-height: 1.04;
+}
+.hero h1 em {
+  color: var(--accent);
+}
+.demo {
+  position: relative;
+  isolation: isolate;
+  min-width: 0;
+}
+.demo::before {
+  content: "";
+  position: absolute;
+  inset: -18% -5%;
+  background: radial-gradient(var(--quiet) 0.85px, transparent 1px) center/14px
+    14px;
+  mask-image: radial-gradient(ellipse, #000 48%, transparent 75%);
+  z-index: -1;
+}
+.terminal-window {
+  background: #101213;
+  border: 1px solid #393d40;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 22px 45px #0003;
+  color: #e2e6ea;
+  font: 14px/1.65 var(--mono);
+}
+.terminal-topbar {
+  position: relative;
+  text-align: center;
+  padding: 13px;
+  color: #abb0b6;
+  background: #191b1e;
+  font-size: 12px;
+}
+.window-dots {
+  position: absolute;
+  left: 18px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  gap: 6px;
+}
+.window-dots i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #fa776e;
+}
+.window-dots i:nth-child(2) {
+  background: #f5be57;
+}
+.window-dots i:last-child {
+  background: #70cc8f;
+}
+.terminal-body {
+  padding: 26px;
+  min-height: 273px;
+  overflow-wrap: anywhere;
+}
+.terminal-comment {
+  color: #9ea6af;
+}
+.terminal-command {
+  margin-bottom: 22px;
+}
+.terminal-command span,
+.terminal-cursor {
+  color: #d4f36a;
+}
+.file-change {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  background: #d4f36a12;
+  color: #d4f36a;
+  border-left: 2px solid;
+  margin: 9px 0 18px;
+  padding: 7px 12px;
+}
+.terminal-cursor {
+  margin-top: 14px;
+}
+.terminal-cursor i {
+  display: inline-block;
+  width: 0.55em;
+  height: 1em;
+  vertical-align: middle;
+  background: currentColor;
+  animation: blink 1s steps(2) 4;
+}
+.terminal-tabs {
+  display: flex;
+  border-top: 1px solid #303438;
+}
+.terminal-tabs button {
+  flex: 1;
+  padding: 14px 0;
+  color: #adb4bc;
+  cursor: pointer;
+  font-size: 13px;
+}
+.terminal-tabs button:hover {
+  background: #ffffff09;
+}
+.terminal-tabs button:focus-visible {
+  outline-offset: -4px;
+}
+.terminal-tabs button[aria-pressed="true"] {
+  box-shadow: inset 0 -2px #d4f36a;
+  background: #d4f36a0d;
+  color: #d4f36a;
+}
+@media (max-width: 850px) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 44px;
+    padding-block: 56px;
+    max-width: 590px;
+  }
+  .hero h1 {
+    font-size: clamp(36px, 11vw, 68px);
+  }
+  .hero-actions {
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+  .terminal-body {
+    padding: 18px;
+    min-height: 252px;
+    font-size: 12px;
+  }
+}

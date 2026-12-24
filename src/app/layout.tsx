@@ -1,3 +1,5 @@
+import { GeistSans } from "geist/font/sans";
+import { GeistMono } from "geist/font/mono";
 import type { Metadata, Viewport } from "next";
 import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
@@ -13,19 +15,34 @@ export const metadata: Metadata = {
   description:
     "A local-first CLI that compares a failed command with its last successful run and shows what changed in your project and environment.",
   applicationName: "WhyChanged",
-  keywords: ["CLI", "debugging", "developer tools", "local-first", "environment diagnostics", "Rust"],
+  keywords: [
+    "CLI",
+    "debugging",
+    "developer tools",
+    "local-first",
+    "environment diagnostics",
+    "Rust",
+  ],
   openGraph: {
     type: "website",
     siteName: "WhyChanged",
     title: "WhyChanged — It worked yesterday. What changed?",
     description: "Useful context for the command that stopped working.",
     url: siteUrl,
-    images: [{ url: "/og.svg", width: 1200, height: 630, alt: "WhyChanged — It worked yesterday. What changed?" }],
+    images: [
+      {
+        url: "/og.svg",
+        width: 1200,
+        height: 630,
+        alt: "WhyChanged — It worked yesterday. What changed?",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "WhyChanged — It worked yesterday. What changed?",
-    description: "A local-first CLI for comparing a failed command with its last successful run.",
+    description:
+      "A local-first CLI for comparing a failed command with its last successful run.",
     images: ["/og.svg"],
   },
   alternates: { canonical: "/" },
@@ -41,9 +58,15 @@ export const viewport: Viewport = {
   ],
 };
 
-export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+export default function RootLayout({
+  children,
+}: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" data-theme="dark">
+    <html
+      className={`${GeistSans.variable} ${GeistMono.variable}`}
+      lang="en"
+      data-theme="dark"
+    >
       <body>
         {children}
         <Analytics />
