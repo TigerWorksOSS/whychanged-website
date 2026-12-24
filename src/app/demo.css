@@ -20,6 +20,7 @@
   min-width: 0;
 }
 .demo::before {
+  pointer-events: none;
   content: "";
   position: absolute;
   inset: -18% -5%;
@@ -124,6 +125,9 @@
   color: #d4f36a;
 }
 @media (max-width: 850px) {
+  .demo::before {
+    inset: -28px -4%;
+  }
   .hero {
     grid-template-columns: minmax(0, 1fr);
     gap: 44px;
