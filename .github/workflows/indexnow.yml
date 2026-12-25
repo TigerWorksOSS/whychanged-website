@@ -1,0 +1,158 @@
+name: Submit changed pages to IndexNow
+
+on:
+  deployment_status:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: indexnow-production
+  cancel-in-progress: false
+
+jobs:
+  submit:
+    # Vercel's GitHub deployment status is emitted only after a deployment
+    # reaches a terminal state. Ignore previews and all unsuccessful states.
+    if: >-
+      (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main') ||
+      (github.event.deployment_status.state == 'success' &&
+       github.event.deployment.environment == 'Production')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out deployed revision
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.deployment.sha || github.sha }}
+          fetch-depth: 0
+
+      - name: Wait for production deployment to be live
+        env:
+          DEPLOYMENT_URL: ${{ github.event.deployment_status.environment_url }}
+        run: |
+          python3 - <<'PY'
+          import os
+          import time
+          import urllib.error
+          import urllib.request
+          from urllib.parse import urlparse
+
+          urls = ["https://whychanged.vercel.app/"]
+          deployment_url = os.environ.get("DEPLOYMENT_URL", "").strip()
+          if deployment_url:
+              parsed = urlparse(deployment_url)
+              if parsed.scheme != "https" or not parsed.hostname or not parsed.hostname.endswith(".vercel.app"):
+                  raise SystemExit(f"Refusing unexpected deployment URL: {deployment_url}")
+              urls.append(deployment_url.rstrip("/") + "/")
+
+          for url in urls:
+              for attempt in range(1, 61):
+                  try:
+                      request = urllib.request.Request(url, headers={"User-Agent": "WhyChanged-IndexNow/1.0"})
+                      with urllib.request.urlopen(request, timeout=10) as response:
+                          if 200 <= response.status < 400:
+                              print(f"Live: {url} (HTTP {response.status})")
+                              break
+                  except (urllib.error.URLError, TimeoutError) as error:
+                      print(f"Waiting for {url}, attempt {attempt}/60: {error}")
+                  if attempt == 60:
+                      raise SystemExit(f"Deployment did not become live: {url}")
+                  time.sleep(5)
+          PY
+
+      - name: Restore submission marker
+        uses: actions/cache/restore@v4
+        with:
+          path: .indexnow-last-success
+          key: indexnow-submitted-${{ github.event.deployment.sha || github.sha }}
+          restore-keys: |
+            indexnow-submitted-
+
+      - name: Submit changed production pages
+        env:
+          INDEXNOW_KEY: aaf719cdf2b61f34f7352190d17182f0
+        run: |
+          python3 - <<'PY'
+          import json
+          import os
+          import subprocess
+          import time
+          import urllib.error
+          import urllib.request
+
+          routes = {
+              "src/app/page.tsx": "https://whychanged.vercel.app/",
+              "src/app/docs/page.tsx": "https://whychanged.vercel.app/docs",
+              "src/app/changelog/page.tsx": "https://whychanged.vercel.app/changelog",
+          }
+          head = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
+          baseline = None
+          if os.path.exists(".indexnow-last-success"):
+              last = open(".indexnow-last-success", encoding="utf-8").read().strip()
+              if last == head:
+                  print(f"Revision {head} was already processed; skipping duplicate IndexNow notification.")
+                  raise SystemExit(0)
+              ancestor = subprocess.run(["git", "merge-base", "--is-ancestor", last, head])
+              if ancestor.returncode == 0:
+                  baseline = last
+          if baseline is None:
+              previous = subprocess.run(["git", "rev-parse", f"{head}^"], text=True, capture_output=True)
+              if previous.returncode:
+                  print("No parent commit is available; there are no safely comparable changed pages.")
+                  raise SystemExit(0)
+              baseline = previous.stdout.strip()
+
+          changed = subprocess.check_output(
+              ["git", "diff", "--name-only", "--diff-filter=ACDMRT", baseline, head], text=True
+          ).splitlines()
+          urls = sorted({routes[path] for path in changed if path in routes})
+          print(f"Compared {baseline}..{head}; changed page files: "
+                f"{', '.join(path for path in changed if path in routes) or '(none)'}")
+          if not urls:
+              print("No sitemap page URLs changed; skipping IndexNow request.")
+              raise SystemExit(0)
+
+          payload = json.dumps({
+              "host": "whychanged.vercel.app",
+              "key": os.environ["INDEXNOW_KEY"],
+              "urlList": urls,
+          }).encode()
+          request = urllib.request.Request(
+              "https://api.indexnow.org/indexnow", data=payload,
+              headers={"Content-Type": "application/json; charset=utf-8"}, method="POST"
+          )
+          for attempt in range(1, 6):
+              try:
+                  with urllib.request.urlopen(request, timeout=30) as response:
+                      body = response.read().decode("utf-8", "replace")
+                      print(f"IndexNow response: HTTP {response.status}; URLs: {len(urls)}; body: {body or '(empty)'}")
+                      if response.status not in (200, 202):
+                          raise SystemExit(f"Unexpected IndexNow status: {response.status}")
+                      with open(".indexnow-last-success", "w", encoding="utf-8") as marker:
+                          marker.write(head + "\n")
+                      break
+              except urllib.error.HTTPError as error:
+                  body = error.read().decode("utf-8", "replace")
+                  print(f"IndexNow response: HTTP {error.code}; attempt {attempt}/5; body: {body or '(empty)'}")
+                  if error.code != 429 and not 500 <= error.code < 600:
+                      raise SystemExit(f"IndexNow rejected request with HTTP {error.code}")
+                  if attempt == 5:
+                      raise SystemExit("IndexNow remained unavailable after 5 attempts")
+                  retry_after = error.headers.get("Retry-After", "")
+                  delay = min(int(retry_after), 120) if retry_after.isdigit() else min(2 ** attempt * 5, 120)
+                  print(f"Retrying in {delay} seconds")
+                  time.sleep(delay)
+              except (urllib.error.URLError, TimeoutError) as error:
+                  print(f"Temporary IndexNow transport failure; attempt {attempt}/5: {error}")
+                  if attempt == 5:
+                      raise SystemExit("IndexNow remained unavailable after 5 attempts")
+                  time.sleep(min(2 ** attempt * 5, 120))
+          PY
+
+      - name: Save submission marker
+        if: success() && hashFiles('.indexnow-last-success') != ''
+        uses: actions/cache/save@v4
+        with:
+          path: .indexnow-last-success
+          key: indexnow-submitted-${{ github.event.deployment.sha || github.sha }}
