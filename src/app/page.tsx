@@ -274,6 +274,7 @@ export default function Home() {
               </a>
             </article>
           </div>
+          <p>On Windows x64, <a href="/docs#scoop">install WhyChanged with Scoop</a>.</p>
           <div className="quickstart">
             <div className="quickstart-title">
               <span>THEN, WRAP A COMMAND</span>
