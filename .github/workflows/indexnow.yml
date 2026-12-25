@@ -1,11 +1,13 @@
 name: Submit changed pages to IndexNow
 
 on:
-  deployment_status:
+  push:
+    branches: [main]
   workflow_dispatch:
 
 permissions:
   contents: read
+  statuses: read
 
 concurrency:
   group: indexnow-production
@@ -13,45 +15,66 @@ concurrency:
 
 jobs:
   submit:
-    # Vercel's GitHub deployment status is emitted only after a deployment
-    # reaches a terminal state. Ignore previews and all unsuccessful states.
+    # Production pushes only; manual runs are restricted to main.
     if: >-
       (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main') ||
-      (github.event.deployment_status.state == 'success' &&
-       github.event.deployment.environment == 'Production')
+      (github.event_name == 'push' && github.ref == 'refs/heads/main')
     runs-on: ubuntu-latest
     steps:
       - name: Check out deployed revision
         uses: actions/checkout@v4
         with:
-          ref: ${{ github.event.deployment.sha || github.sha }}
+          ref: ${{ github.sha }}
           fetch-depth: 0
 
-      - name: Wait for production deployment to be live
+      - name: Wait for Vercel production deployment
         env:
-          DEPLOYMENT_URL: ${{ github.event.deployment_status.environment_url }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          COMMIT_SHA: ${{ github.sha }}
         run: |
           python3 - <<'PY'
           import os
           import time
+          import json
           import urllib.error
           import urllib.request
-          from urllib.parse import urlparse
 
-          urls = ["https://whychanged.vercel.app/"]
-          deployment_url = os.environ.get("DEPLOYMENT_URL", "").strip()
-          if deployment_url:
-              parsed = urlparse(deployment_url)
-              if parsed.scheme != "https" or not parsed.hostname or not parsed.hostname.endswith(".vercel.app"):
-                  raise SystemExit(f"Refusing unexpected deployment URL: {deployment_url}")
-              urls.append(deployment_url.rstrip("/") + "/")
+          repository = os.environ["GITHUB_REPOSITORY"]
+          commit = os.environ["COMMIT_SHA"]
+          status_url = f"https://api.github.com/repos/{repository}/commits/{commit}/status"
+          headers = {
+              "Accept": "application/vnd.github+json",
+              "Authorization": f"Bearer {os.environ['GITHUB_TOKEN']}",
+              "X-GitHub-Api-Version": "2022-11-28",
+          }
+          for attempt in range(1, 121):
+              request = urllib.request.Request(status_url, headers=headers)
+              try:
+                  with urllib.request.urlopen(request, timeout=15) as response:
+                      statuses = json.loads(response.read())
+                  vercel = next((item for item in statuses["statuses"] if item["context"] == "Vercel"), None)
+                  if vercel and vercel["state"] == "success":
+                      print(f"Vercel production status is success for {commit}: {vercel.get('target_url', '')}")
+                      break
+                  if vercel and vercel["state"] in ("failure", "error"):
+                      raise SystemExit(f"Vercel production deployment {vercel['state']} for {commit}")
+                  print(f"Waiting for Vercel production status for {commit}, attempt {attempt}/120")
+              except urllib.error.URLError as error:
+                  print(f"Waiting for GitHub status API, attempt {attempt}/120: {error}")
+              if attempt == 120:
+                  raise SystemExit(f"Timed out waiting for Vercel production deployment status for {commit}")
+              time.sleep(5)
 
+          urls = ["https://whychanged.vercel.app/", "https://whychanged.vercel.app/aaf719cdf2b61f34f7352190d17182f0.txt"]
           for url in urls:
               for attempt in range(1, 61):
                   try:
                       request = urllib.request.Request(url, headers={"User-Agent": "WhyChanged-IndexNow/1.0"})
                       with urllib.request.urlopen(request, timeout=10) as response:
                           if 200 <= response.status < 400:
+                              body = response.read().decode("utf-8", "replace")
+                              if url.endswith(".txt") and body.strip() != "aaf719cdf2b61f34f7352190d17182f0":
+                                  raise SystemExit("Production IndexNow key file does not match the generated key")
                               print(f"Live: {url} (HTTP {response.status})")
                               break
                   except (urllib.error.URLError, TimeoutError) as error:
@@ -65,7 +88,7 @@ jobs:
         uses: actions/cache/restore@v4
         with:
           path: .indexnow-last-success
-          key: indexnow-submitted-${{ github.event.deployment.sha || github.sha }}
+          key: indexnow-submitted-${{ github.sha }}
           restore-keys: |
             indexnow-submitted-
 
@@ -155,4 +178,4 @@ jobs:
         uses: actions/cache/save@v4
         with:
           path: .indexnow-last-success
-          key: indexnow-submitted-${{ github.event.deployment.sha || github.sha }}
+          key: indexnow-submitted-${{ github.sha }}
