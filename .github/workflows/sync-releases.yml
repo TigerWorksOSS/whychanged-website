@@ -1,0 +1,29 @@
+name: Check synchronized releases
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  check:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Verify release filtering and history fallback
+        run: node --experimental-strip-types --test tests/releases.test.ts
+      - name: Refresh the website release cache
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_RUN_ID: ${{ github.run_id }}
+        run: |
+          curl --fail-with-body --retry 3 --retry-delay 2 \
+            -X POST https://whychanged.vercel.app/api/releases \
+            -H "Authorization: Bearer $GITHUB_TOKEN" \
+            -H "X-GitHub-Run-Id: $GITHUB_RUN_ID"
