@@ -2,6 +2,7 @@ import { GeistSans } from "geist/font/sans";
 import { GeistMono } from "geist/font/mono";
 import type { Metadata, Viewport } from "next";
 import { Analytics } from "@vercel/analytics/next";
+import { socialPreview } from "@/lib/branding";
 import "./globals.css";
 
 const siteUrl = "https://whychanged.vercel.app";
@@ -29,21 +30,14 @@ export const metadata: Metadata = {
     title: "WhyChanged — It worked yesterday. What changed?",
     description: "Useful context for the command that stopped working.",
     url: siteUrl,
-    images: [
-      {
-        url: "/branding/social-preview.png",
-        width: 1280,
-        height: 640,
-        alt: "WhyChanged Terminal + Diff logo",
-      },
-    ],
+    images: [socialPreview],
   },
   twitter: {
     card: "summary_large_image",
     title: "WhyChanged — It worked yesterday. What changed?",
     description:
       "A local-first CLI for comparing a failed command with its last successful run.",
-    images: [{ url: "/branding/social-preview.png", alt: "WhyChanged Terminal + Diff logo" }],
+    images: [socialPreview],
   },
   alternates: { canonical: "/" },
   robots: { index: true, follow: true },
