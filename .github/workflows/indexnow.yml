@@ -103,12 +103,18 @@ jobs:
           import time
           import urllib.error
           import urllib.request
+          from pathlib import Path
 
           routes = {
               "src/app/page.tsx": "https://whychanged.vercel.app/",
               "src/app/docs/page.tsx": "https://whychanged.vercel.app/docs",
               "src/app/changelog/page.tsx": "https://whychanged.vercel.app/changelog",
           }
+          guide_pages = sorted(Path("src/app/docs").glob("*/page.tsx"))
+          routes.update({
+              page.as_posix(): f"https://whychanged.vercel.app/docs/{page.parent.name}"
+              for page in guide_pages
+          })
           head = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
           baseline = None
           if os.path.exists(".indexnow-last-success"):
@@ -129,9 +135,13 @@ jobs:
           changed = subprocess.check_output(
               ["git", "diff", "--name-only", "--diff-filter=ACDMRT", baseline, head], text=True
           ).splitlines()
-          urls = sorted({routes[path] for path in changed if path in routes})
+          pages = {path for path in changed if path in routes}
+          if {"src/components/guide.tsx", "src/lib/guides.ts"}.intersection(changed):
+              pages.add("src/app/docs/page.tsx")
+              pages.update(page.as_posix() for page in guide_pages)
+          urls = sorted(routes[path] for path in pages)
           print(f"Compared {baseline}..{head}; changed page files: "
-                f"{', '.join(path for path in changed if path in routes) or '(none)'}")
+                f"{', '.join(sorted(pages)) or '(none)'}")
           if not urls:
               print("No sitemap page URLs changed; skipping IndexNow request.")
               raise SystemExit(0)

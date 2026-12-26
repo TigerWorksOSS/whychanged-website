@@ -234,3 +234,7 @@ h2 { margin-bottom: 0; font-size: clamp(36px, 4.4vw, 54px); font-weight: 500; li
   .release-meta { flex-direction: row; justify-content: space-between; }
   .release-content h2 { font-size: 31px; }
 }
+.guide-nav a[aria-current="page"] { color: var(--accent); font-weight: 600; }
+.guide-links { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr)); gap: 12px; }
+.guide-links a { padding: 12px; border: 1px solid var(--line); border-radius: 4px; background: var(--surface); }
+.guide-links a:hover { color: var(--accent); }
