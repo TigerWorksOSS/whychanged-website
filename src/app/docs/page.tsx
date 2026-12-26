@@ -1,3 +1,4 @@
+import BrandLink from "@/components/brand-link";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { GuideLinks } from "@/components/guide";
@@ -13,7 +14,7 @@ export const metadata: Metadata = {
 export default function DocsPage() {
   return (
     <main>
-      <header className="site-header docs-header"><Link className="wordmark" href="/"><span className="brand-mark" aria-hidden="true"><span /><span /><span /></span><span>why<span>changed</span></span></Link><nav className="site-nav"><Link href="/">Home</Link><Link href="/changelog">Changelog</Link><a href="https://github.com/TigerWorksOSS/whychanged" target="_blank" rel="noreferrer">GitHub ↗</a><ThemeToggle /></nav></header>
+      <header className="site-header docs-header"><BrandLink /><nav className="site-nav"><Link href="/">Home</Link><Link href="/changelog">Changelog</Link><a href="https://github.com/TigerWorksOSS/whychanged" target="_blank" rel="noreferrer">GitHub ↗</a><ThemeToggle /></nav></header>
       <article className="docs-page section-wrap">
         <p className="section-kicker">DOCUMENTATION · {guideVersion}</p>
         <h1>Start with the<br /><em>last good run.</em></h1>
@@ -42,7 +43,7 @@ scoop update whychanged`}</code></pre>
           <p className="docs-source">Docs follow the <a href={`https://github.com/TigerWorksOSS/whychanged/blob/${guideVersion}/README.md`} target="_blank" rel="noreferrer">repository README</a> and CLI in release {guideVersion}. <Link href="/changelog">Read the changelog →</Link></p>
         </div></div>
       </article>
-      <footer className="site-footer docs-footer"><div className="footer-main"><Link className="wordmark" href="/"><span className="brand-mark brand-mark-small" aria-hidden="true"><span /><span /><span /></span><span>why<span>changed</span></span></Link><p>Useful context for the command that stopped working.</p><div className="footer-social"><a href="https://github.com/TigerWorksOSS/whychanged/discussions">Discussions</a><a href="https://github.com/TigerWorksOSS/whychanged/issues">Issues</a></div></div><div className="footer-bottom"><span>© 2026 TigerWorksOSS · MIT License</span><div><Link href="/">Home</Link><Link href="/changelog">Changelog</Link></div><span>Made for the moments between runs.</span></div></footer>
+      <footer className="site-footer docs-footer"><div className="footer-main"><BrandLink /><p>Useful context for the command that stopped working.</p><div className="footer-social"><a href="https://github.com/TigerWorksOSS/whychanged/discussions">Discussions</a><a href="https://github.com/TigerWorksOSS/whychanged/issues">Issues</a></div></div><div className="footer-bottom"><span>© 2026 TigerWorksOSS · MIT License</span><div><Link href="/">Home</Link><Link href="/changelog">Changelog</Link></div><span>Made for the moments between runs.</span></div></footer>
     </main>
   );
 }

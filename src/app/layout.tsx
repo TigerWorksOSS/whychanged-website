@@ -31,10 +31,10 @@ export const metadata: Metadata = {
     url: siteUrl,
     images: [
       {
-        url: "/og.svg",
-        width: 1200,
-        height: 630,
-        alt: "WhyChanged — It worked yesterday. What changed?",
+        url: "/branding/social-preview.png",
+        width: 1280,
+        height: 640,
+        alt: "WhyChanged Terminal + Diff logo",
       },
     ],
   },
@@ -43,7 +43,7 @@ export const metadata: Metadata = {
     title: "WhyChanged — It worked yesterday. What changed?",
     description:
       "A local-first CLI for comparing a failed command with its last successful run.",
-    images: ["/og.svg"],
+    images: [{ url: "/branding/social-preview.png", alt: "WhyChanged Terminal + Diff logo" }],
   },
   alternates: { canonical: "/" },
   robots: { index: true, follow: true },

@@ -1,5 +1,6 @@
 "use client";
 
+import BrandLink from "@/components/brand-link";
 import TerminalDemo from "@/components/terminal-demo";
 import Image from "next/image";
 import Link from "next/link";
@@ -8,19 +9,6 @@ import ThemeToggle from "@/components/theme-toggle";
 import LatestReleaseLink from "@/components/latest-release";
 
 const repo = "https://github.com/TigerWorksOSS/whychanged";
-
-function Mark({ small = false }: { small?: boolean }) {
-  return (
-    <span
-      className={`brand-mark${small ? " brand-mark-small" : ""}`}
-      aria-hidden="true"
-    >
-      <span />
-      <span />
-      <span />
-    </span>
-  );
-}
 
 function CopyCommand({
   command,
@@ -74,12 +62,7 @@ export default function Home() {
         Skip to content
       </a>
       <header className="site-header">
-        <Link className="wordmark" href="/" aria-label="WhyChanged home">
-          <Mark />
-          <span>
-            why<span>changed</span>
-          </span>
-        </Link>
+        <BrandLink />
         <button
           className="mobile-menu"
           type="button"
@@ -301,10 +284,7 @@ export default function Home() {
       </div>
       <footer className="site-footer">
         <div className="footer-main">
-          <Link className="wordmark" href="/">
-            <Mark small />
-            WhyChanged
-          </Link>
+          <BrandLink />
           <div className="footer-social">
             <Link href="/docs">Docs</Link>
             <Link href="/changelog">Changelog</Link>

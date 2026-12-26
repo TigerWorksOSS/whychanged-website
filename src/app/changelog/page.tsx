@@ -1,3 +1,4 @@
+import BrandLink from "@/components/brand-link";
 import type { Metadata } from "next";
 import Link from "next/link";
 import ThemeToggle from "@/components/theme-toggle";
@@ -26,7 +27,7 @@ export default async function ChangelogPage() {
   const releases = await getReleases();
   return (
     <main>
-      <header className="site-header docs-header"><Link className="wordmark" href="/"><span className="brand-mark" aria-hidden="true"><span /><span /><span /></span><span>why<span>changed</span></span></Link><nav className="site-nav"><Link href="/">Home</Link><Link href="/docs">Docs</Link><a href="https://github.com/TigerWorksOSS/whychanged/releases" target="_blank" rel="noreferrer">All releases ↗</a><ThemeToggle /></nav></header>
+      <header className="site-header docs-header"><BrandLink /><nav className="site-nav"><Link href="/">Home</Link><Link href="/docs">Docs</Link><a href="https://github.com/TigerWorksOSS/whychanged/releases" target="_blank" rel="noreferrer">All releases ↗</a><ThemeToggle /></nav></header>
       <article className="docs-page changelog-page section-wrap">
         <p className="section-kicker">RELEASE NOTES · WHYCHANGED CLI</p>
         <h1>A record of<br /><em>what changed.</em></h1>
@@ -50,7 +51,7 @@ export default async function ChangelogPage() {
         </div>
         <div className="docs-source changelog-source">Stable release notes are synchronized from <a href="https://github.com/TigerWorksOSS/whychanged/releases" target="_blank" rel="noreferrer">published GitHub releases</a>. Drafts and prereleases are excluded.</div>
       </article>
-      <footer className="site-footer docs-footer"><div className="footer-main"><Link className="wordmark" href="/"><span className="brand-mark brand-mark-small" aria-hidden="true"><span /><span /><span /></span><span>why<span>changed</span></span></Link><p>Useful context for the command that stopped working.</p><div className="footer-social"><a href="https://github.com/TigerWorksOSS/whychanged/discussions">Discussions</a><a href="https://github.com/TigerWorksOSS/whychanged/issues">Issues</a></div></div><div className="footer-bottom"><span>© 2026 TigerWorksOSS · MIT License</span><div><Link href="/">Home</Link><Link href="/docs">Documentation</Link></div><span>Made for the moments between runs.</span></div></footer>
+      <footer className="site-footer docs-footer"><div className="footer-main"><BrandLink /><p>Useful context for the command that stopped working.</p><div className="footer-social"><a href="https://github.com/TigerWorksOSS/whychanged/discussions">Discussions</a><a href="https://github.com/TigerWorksOSS/whychanged/issues">Issues</a></div></div><div className="footer-bottom"><span>© 2026 TigerWorksOSS · MIT License</span><div><Link href="/">Home</Link><Link href="/docs">Documentation</Link></div><span>Made for the moments between runs.</span></div></footer>
     </main>
   );
 }
