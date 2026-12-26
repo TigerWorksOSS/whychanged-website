@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import type { ReactNode } from "react";
+import BrandLink from "@/components/brand-link";
+import { socialPreview } from "@/lib/branding";
 import ThemeToggle from "@/components/theme-toggle";
 import { guidePath, guides, guideVersion, type GuideSlug } from "@/lib/guides";
 
@@ -11,8 +13,8 @@ export function guideMetadata(slug: GuideSlug): Metadata {
     title,
     description,
     alternates: { canonical: url },
-    openGraph: { title, description, url, images: ["/og.svg"] },
-    twitter: { card: "summary_large_image", title, description, images: ["/og.svg"] },
+    openGraph: { title, description, url, images: [socialPreview] },
+    twitter: { card: "summary_large_image", title, description, images: [socialPreview] },
   };
 }
 
@@ -33,10 +35,7 @@ export default function Guide({ slug, children }: { slug: GuideSlug; children: R
   return (
     <main>
       <header className="site-header docs-header">
-        <Link className="wordmark" href="/">
-          <span className="brand-mark" aria-hidden="true"><span /><span /><span /></span>
-          <span>why<span>changed</span></span>
-        </Link>
+        <BrandLink />
         <nav className="site-nav" aria-label="Site navigation">
           <Link href="/docs">Docs</Link>
           <Link href="/changelog">Changelog</Link>
