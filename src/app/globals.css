@@ -67,6 +67,8 @@ h1 em, h2 em { color: var(--muted); font-style: normal; }
 .button:hover { transform: translateY(-2px); }
 .button-primary { background: var(--accent); color: var(--accent-ink); }
 .button-primary:hover {filter:brightness(1.08)}
+.button-secondary { border: 1px solid var(--line); background: var(--bg); color: var(--ink); }
+.button-secondary:hover { border-color: var(--accent); color: var(--accent); }
 .trust-strip { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: var(--surface); }
 .trust-inner { display: flex; width: min(1100px, calc(100% - 64px)); min-height: 69px; align-items: center; justify-content: space-between; gap: 20px; margin: auto; }
 .trust-label { color: var(--quiet); font-size: 12px; }
@@ -108,6 +110,10 @@ h2 { margin-bottom: 0; font-size: clamp(36px, 4.4vw, 54px); font-weight: 500; li
 .copy-button:hover { border-color: var(--accent); color: var(--accent); }
 .install-card > a { display: inline-block; margin-top: 17px; color: var(--muted); font-size: 14px; }
 .install-card > a:hover { color: var(--accent); }
+.msi-card { margin-bottom: 15px; }
+.msi-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.msi-inline { margin: 16px 0 20px; padding: 16px; border: 1px solid var(--line); border-radius: 4px; background: var(--surface); }
+.msi-inline .section-kicker { margin-bottom: 12px; }
 .quickstart { margin-top: 15px; padding: 22px 24px 20px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); }
 .quickstart-title { display: flex; justify-content: space-between; color: var(--quiet); font-family: var(--mono); font-size: 12px; letter-spacing: .1em; }
 .quickstart-code { display: flex; align-items: center; justify-content: space-between; gap: 20px; margin-top: 17px; padding: 15px 16px; border: 1px solid var(--line); border-radius: 3px; background: var(--bg); }
@@ -209,6 +215,7 @@ h2 { margin-bottom: 0; font-size: clamp(36px, 4.4vw, 54px); font-weight: 500; li
   .install-grid { grid-template-columns: 1fr; gap: 11px; }
   .install-card { padding: 20px 15px; }
   .install-card > p { min-height: 0; }
+  .msi-actions .button { width: 100%; justify-content: space-between; }
   .code-block { padding-inline: 8px; }
   .code-block code { font-size: 12px; }
   .quickstart { padding: 17px 14px; }

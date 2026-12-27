@@ -4,6 +4,7 @@ import Link from "next/link";
 import { GuideLinks } from "@/components/guide";
 import { guideVersion } from "@/lib/guides";
 import ThemeToggle from "@/components/theme-toggle";
+import { WindowsMsiDownload } from "@/components/latest-release";
 
 export const metadata: Metadata = {
   title: "Documentation",
@@ -24,7 +25,16 @@ export default function DocsPage() {
             <h2>Usage guides</h2>
             <nav className="guide-links" aria-label="Usage guides"><GuideLinks /></nav>
           </section>
-          <section id="install"><p className="section-kicker">01 / INSTALL</p><h2>Install WhyChanged</h2><h3 id="scoop">Scoop for Windows x64</h3>
+          <section id="install"><p className="section-kicker">01 / INSTALL</p><h2>Install WhyChanged</h2><h3 id="windows-msi">Windows Installer (MSI)</h3>
+          <p>Download the <code>windows-x86_64</code> MSI for 64-bit Intel/AMD Windows (x64) or <code>windows-aarch64</code> for Windows on ARM64 from the <a href="https://github.com/TigerWorksOSS/whychanged/releases/latest" target="_blank" rel="noreferrer">latest stable release</a>.</p>
+          <WindowsMsiDownload variant="inline" />
+          <p>Run the MSI and follow the Windows Installer wizard. It installs per-machine to <code>C:\Program Files\WhyChanged\</code> by default, registers WhyChanged in Installed Apps, and adds the install directory to the system <code>PATH</code>. Use Custom setup to choose another folder or turn <code>PATH</code> integration off. <code>PATH</code> updates apply to terminals opened after installation.</p>
+          <pre><code>{`whychanged --version
+whychanged tui`}</code></pre>
+          <p>Run <code>whychanged --version</code> in a new terminal to verify the install, or <code>whychanged tui</code> in an interactive terminal to browse recorded projects and snapshots.</p>
+          <p>To upgrade, run the newer MSI for the same architecture; Windows Installer preserves your custom folder and feature choices and blocks downgrades. To switch between x64 and ARM64, uninstall the existing MSI first. Uninstall from <strong>Settings → Apps → Installed apps</strong>. Per-user history (<code>%APPDATA%\WhyChanged</code> or <code>WHICHANGED_DATA_DIR</code>) and project <code>.whychanged</code> configuration are preserved across installs, upgrades, and uninstallation.</p>
+          <p>Initial MSI builds are unsigned, so Windows SmartScreen may show a publisher warning. Download only from the official GitHub release and verify the MSI’s SHA-256 digest against its adjacent <code>.sha256</code> checksum file.</p>
+          <h3 id="scoop">Scoop for Windows x64</h3>
           <p>In PowerShell with Scoop and Git installed, add the official TigerWorksOSS bucket and install WhyChanged.</p>
           <pre><code>{`scoop bucket add tigerworksoss https://github.com/TigerWorksOSS/scoop-bucket
 scoop install tigerworksoss/whychanged
