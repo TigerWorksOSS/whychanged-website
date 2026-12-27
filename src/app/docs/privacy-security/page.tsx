@@ -9,6 +9,7 @@ export default function Page() {
     <Guide slug={slug}>
       <section>
         <h2>Review local diagnostics before sharing</h2>
+        <p>Beta TUI screens can reveal paths, branches and runtime versions even when environment values are hidden. Use synthetic history for demos. Language and beta preferences stay local. SQLite can create sidecar files while reading history. Protect these alongside the database.</p>
         <p>If a colleague asks for a JSON report after a failed build, inspect it locally first.</p>
         <Snippet>{`whychanged diff --json
 whychanged retention --json`}</Snippet>
