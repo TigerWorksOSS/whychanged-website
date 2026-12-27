@@ -6,7 +6,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 import ThemeToggle from "@/components/theme-toggle";
-import LatestReleaseLink from "@/components/latest-release";
+import LatestReleaseLink, { WindowsMsiDownload } from "@/components/latest-release";
 
 const repo = "https://github.com/TigerWorksOSS/whychanged";
 
@@ -214,6 +214,7 @@ export default function Home() {
             <h2>Install WhyChanged</h2>
             <LatestReleaseLink />
           </div>
+          <WindowsMsiDownload />
           <div className="install-grid">
             <article className="install-card">
               <div className="install-card-top">

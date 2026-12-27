@@ -18,3 +18,75 @@ test("shows only published stable releases in newest first order", () => {
 test("rejects malformed API payloads", () => {
   assert.throws(() => normalizeStableReleases({ releases: [] }), /not an array/);
 });
+
+test("extracts both x64 and ARM64 Windows MSI assets and ignores non-MSI or invalid assets", () => {
+  const [release] = normalizeStableReleases([
+    {
+      tag_name: "v0.3.0",
+      name: "v0.3.0",
+      body: "Windows MSI support",
+      html_url: "https://github.com/TigerWorksOSS/whychanged/releases/tag/v0.3.0",
+      published_at: "2026-04-01T00:00:00Z",
+      draft: false,
+      prerelease: false,
+      assets: [
+        { name: "whychanged-v0.3.0-windows-x86_64.msi", browser_download_url: "https://github.com/TigerWorksOSS/whychanged/releases/download/v0.3.0/whychanged-v0.3.0-windows-x86_64.msi" },
+        { name: "whychanged-v0.3.0-windows-x86_64.msi.sha256", browser_download_url: "https://github.com/TigerWorksOSS/whychanged/releases/download/v0.3.0/whychanged-v0.3.0-windows-x86_64.msi.sha256" },
+        { name: "whychanged-v0.3.0-windows-aarch64.msi", browser_download_url: "https://github.com/TigerWorksOSS/whychanged/releases/download/v0.3.0/whychanged-v0.3.0-windows-aarch64.msi" },
+        { name: "whychanged-v0.3.0-windows-aarch64.msi.sha256", browser_download_url: "https://github.com/TigerWorksOSS/whychanged/releases/download/v0.3.0/whychanged-v0.3.0-windows-aarch64.msi.sha256" },
+        { name: "whychanged-x86_64-pc-windows-msvc.zip", browser_download_url: "https://github.com/TigerWorksOSS/whychanged/releases/download/v0.3.0/whychanged-x86_64-pc-windows-msvc.zip" },
+      ],
+    },
+  ]);
+
+  assert.deepEqual(release.windowsMsi, {
+    x64: "https://github.com/TigerWorksOSS/whychanged/releases/download/v0.3.0/whychanged-v0.3.0-windows-x86_64.msi",
+    arm64: "https://github.com/TigerWorksOSS/whychanged/releases/download/v0.3.0/whychanged-v0.3.0-windows-aarch64.msi",
+  });
+});
+
+test("handles single-architecture MSI releases and releases without MSI assets", () => {
+  const releases = normalizeStableReleases([
+    {
+      tag_name: "v0.3.2",
+      name: "v0.3.2",
+      body: "ARM64 only",
+      html_url: "https://example.test/v0.3.2",
+      published_at: "2026-04-03T00:00:00Z",
+      draft: false,
+      prerelease: false,
+      assets: [
+        { name: "whychanged-v0.3.2-windows-aarch64.msi", browser_download_url: "https://example.test/v0.3.2/whychanged-v0.3.2-windows-aarch64.msi" },
+        { name: "whychanged-v0.3.2-windows-x86_64.msi", browser_download_url: "http://insecure.example.test/x64.msi" },
+      ],
+    },
+    {
+      tag_name: "v0.3.1",
+      name: "v0.3.1",
+      body: "x64 only",
+      html_url: "https://example.test/v0.3.1",
+      published_at: "2026-04-02T00:00:00Z",
+      draft: false,
+      prerelease: false,
+      assets: [
+        { name: "whychanged-v0.3.1-windows-x86_64.msi", browser_download_url: "https://example.test/v0.3.1/whychanged-v0.3.1-windows-x86_64.msi" },
+      ],
+    },
+    {
+      tag_name: "v0.2.0",
+      name: "v0.2.0",
+      body: "No MSI",
+      html_url: "https://example.test/v0.2.0",
+      published_at: "2026-04-01T00:00:00Z",
+      draft: false,
+      prerelease: false,
+      assets: [
+        { name: "whychanged-x86_64-pc-windows-msvc.zip", browser_download_url: "https://example.test/v0.2.0/whychanged-x86_64-pc-windows-msvc.zip" },
+      ],
+    },
+  ]);
+
+  assert.deepEqual(releases[0].windowsMsi, { arm64: "https://example.test/v0.3.2/whychanged-v0.3.2-windows-aarch64.msi" });
+  assert.deepEqual(releases[1].windowsMsi, { x64: "https://example.test/v0.3.1/whychanged-v0.3.1-windows-x86_64.msi" });
+  assert.equal(releases[2].windowsMsi, undefined);
+});
