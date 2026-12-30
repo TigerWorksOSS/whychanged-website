@@ -1,6 +1,17 @@
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import test from "node:test";
 import { normalizeStableReleases } from "../src/lib/release-parser.ts";
+
+test("release fetch and sync endpoint share the invalidated cache tag", () => {
+  const releasesSource = readFileSync(new URL("../src/lib/releases.ts", import.meta.url), "utf8");
+  const routeSource = readFileSync(new URL("../src/app/api/releases/route.ts", import.meta.url), "utf8");
+
+  assert.match(releasesSource, /export const releasesCacheTag = "github-releases"/);
+  assert.match(releasesSource, /next: \{ revalidate: 3600, tags: \[releasesCacheTag\] \}/);
+  assert.match(releasesSource, /cacheTag\(releasesCacheTag\)/);
+  assert.match(routeSource, /revalidateTag\(releasesCacheTag, \{ expire: 0 \}\)/);
+});
 
 test("shows only published stable releases in newest first order", () => {
   const releases = normalizeStableReleases([

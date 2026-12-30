@@ -3,6 +3,7 @@ import { normalizeStableReleases, type Release } from "@/lib/release-parser";
 
 const releasesUrl =
   "https://api.github.com/repos/TigerWorksOSS/whychanged/releases?per_page=100";
+export const releasesCacheTag = "github-releases";
 
 export async function fetchStableReleases(): Promise<Release[]> {
   const response = await fetch(releasesUrl, {
@@ -11,7 +12,7 @@ export async function fetchStableReleases(): Promise<Release[]> {
       "X-GitHub-Api-Version": "2022-11-28",
       "User-Agent": "WhyChanged-Website",
     },
-    next: { revalidate: 3600 },
+    next: { revalidate: 3600, tags: [releasesCacheTag] },
   });
   if (!response.ok) throw new Error(`GitHub releases API returned ${response.status}`);
   return normalizeStableReleases(await response.json());
@@ -42,7 +43,7 @@ export const historicalContributors: Record<string, string> = {
 export async function getReleases(): Promise<Release[]> {
   "use cache";
   cacheLife({ stale: 300, revalidate: 3600, expire: 86400 });
-  cacheTag("github-releases");
+  cacheTag(releasesCacheTag);
   try {
     const current = await fetchStableReleases();
     const currentTags = new Set(current.map((release) => release.tag));
