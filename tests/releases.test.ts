@@ -11,6 +11,8 @@ test("release fetch and sync endpoint share the invalidated cache tag", () => {
   assert.match(releasesSource, /next: \{ revalidate: 3600, tags: \[releasesCacheTag\] \}/);
   assert.match(releasesSource, /cacheTag\(releasesCacheTag\)/);
   assert.match(routeSource, /revalidateTag\(releasesCacheTag, \{ expire: 0 \}\)/);
+  assert.match(routeSource, /revalidatePath\("\/"\)/);
+  assert.match(routeSource, /revalidatePath\("\/changelog"\)/);
 });
 
 test("shows only published stable releases in newest first order", () => {

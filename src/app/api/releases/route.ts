@@ -1,5 +1,5 @@
 import { fetchStableReleases, releasesCacheTag } from "@/lib/releases";
-import { revalidateTag } from "next/cache";
+import { revalidatePath, revalidateTag } from "next/cache";
 
 export async function GET() {
   try {
@@ -41,6 +41,8 @@ export async function POST(request: Request) {
       return Response.json({ error: "Only the manual release synchronization workflow can refresh this cache." }, { status: 403 });
     }
     revalidateTag(releasesCacheTag, { expire: 0 });
+    revalidatePath("/");
+    revalidatePath("/changelog");
     return Response.json({ synchronized: true });
   } catch (error) {
     console.error("Could not verify manual release synchronization.", error);
