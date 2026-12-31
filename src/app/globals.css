@@ -53,7 +53,7 @@ button { color: inherit; }
 .site-nav a > span { color: var(--quiet); }
 .theme-toggle { display: grid; width: 32px; height: 32px; place-items: center; padding: 0; border: 1px solid var(--line); border-radius: 50%; background: transparent; cursor: pointer; color: var(--ink); font-size: 18px; transition: border-color .18s ease, transform .18s ease; }
 .theme-toggle:hover { border-color: var(--accent); transform: rotate(-12deg); }
-.nav-github { padding: 10px 14px; border: 1px solid var(--line); border-radius: 5px; color: var(--ink); }
+.nav-github { display: inline-flex; align-items: center; justify-content: center; gap: 7px; padding: 10px 14px; border: 1px solid var(--line); border-radius: 5px; color: var(--ink); }
 .mobile-menu { display: none; }
 .section-wrap { width: min(1100px, calc(100% - 64px)); margin-inline: auto; }
 h1, h2, h3, p { margin-top: 0; }
