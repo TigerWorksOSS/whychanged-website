@@ -5,6 +5,7 @@ import { GuideLinks } from "@/components/guide";
 import { guideVersion } from "@/lib/guides";
 import ThemeToggle from "@/components/theme-toggle";
 import { WindowsMsiDownload } from "@/components/latest-release";
+import SiteFooter from "@/components/site-footer";
 
 export const metadata: Metadata = {
   title: "Documentation",
@@ -45,7 +46,7 @@ scoop update whychanged`}</code></pre>
           <h4>Uninstall</h4>
           <pre><code>scoop uninstall whychanged</code></pre>
           <p>Scoop preserves local run history during upgrades and uninstallation.</p>
-          <h3 id="homebrew">Homebrew</h3><p>On macOS or Linux, install from the TigerWorksOSS tap. Prebuilt archives cover Apple Silicon and Intel macOS, plus ARM64 and x86-64 Linux with glibc 2.39 or newer.</p><pre><code>brew install TigerWorksOSS/tap/whychanged{`\n`}whychanged --version</code></pre><h3 id="cargo">Cargo</h3><p>On Windows, macOS, or Linux, install from crates.io. This builds locally and requires Rust 1.85 or newer and a C compiler.</p><pre><code>cargo install whychanged --locked{`\n`}whychanged --version</code></pre><p>Windows x86-64 also has a ZIP archive in the <a href="https://github.com/TigerWorksOSS/whychanged/releases/latest" target="_blank" rel="noreferrer">latest release</a>. Windows batch-file argument handling is outside the verified usage described by the project.</p></section>
+          <h3 id="homebrew">Homebrew for macOS and Linux</h3><p>On macOS or Linux, install from the TigerWorksOSS tap. Prebuilt archives cover Apple Silicon and Intel macOS, plus ARM64 and x86-64 Linux with glibc 2.39 or newer.</p><pre><code>brew install TigerWorksOSS/tap/whychanged{`\n`}whychanged --version</code></pre><h3 id="cargo">Cargo for Windows, macOS, and Linux</h3><p>Install the published crate from crates.io. Cargo builds WhyChanged locally and requires Rust 1.89 or newer plus a C compiler.</p><pre><code>cargo install whychanged --locked{`\n`}whychanged --version</code></pre><h3 id="windows-zip">Portable ZIP for Windows x64</h3><p>Windows x64 also has a portable ZIP archive in the <a href="https://github.com/TigerWorksOSS/whychanged/releases/latest" target="_blank" rel="noreferrer">latest stable release</a>. Download and extract the archive, then run <code>whychanged --version</code> from its folder or add that folder to <code>PATH</code>. The MSI is recommended for regular installs, while the ZIP leaves installation and removal under your control. Windows batch-file argument handling is outside the verified usage described by the project.</p></section>
           <section id="quick-start"><p className="section-kicker">02 / QUICK START</p><h2>Track a command</h2><p>Start in the project directory you want to track. Establish a baseline while the command succeeds, then repeat the same invocation from the same directory when it fails.</p><pre><code>whychanged init{`\n`}whychanged run -- cargo test{`\n`}# after the same command fails:{`\n`}whychanged diff</code></pre><p><code>run</code> passes arguments directly to the child, leaves its output visible, and returns the child’s exit status. If tracking fails, WhyChanged still launches the command.</p></section>
           <section id="tui">
             <h2>Browse history in the beta TUI</h2>
@@ -60,7 +61,7 @@ scoop update whychanged`}</code></pre>
           <p className="docs-source">Docs follow the <a href={`https://github.com/TigerWorksOSS/whychanged/blob/${guideVersion}/README.md`} target="_blank" rel="noreferrer">repository README</a> and CLI in release {guideVersion}. <Link href="/changelog">Read the changelog →</Link></p>
         </div></div>
       </article>
-      <footer className="site-footer docs-footer"><div className="footer-main"><BrandLink /><p>Useful context for the command that stopped working.</p><div className="footer-social"><a href="https://github.com/TigerWorksOSS/whychanged/discussions">Discussions</a><a href="https://github.com/TigerWorksOSS/whychanged/issues">Issues</a></div></div><div className="footer-bottom"><span>© 2026 TigerWorksOSS · MIT License</span><div><Link href="/">Home</Link><Link href="/changelog">Changelog</Link></div><span>Made for the moments between runs.</span></div></footer>
+      <SiteFooter />
     </main>
   );
 }

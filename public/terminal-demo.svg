@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="620" viewBox="0 0 1100 620" role="img" aria-labelledby="title description">
+  <title id="title">WhyChanged terminal example</title>
+  <desc id="description">A repeatable example in the project directory: a Node version check succeeds, the .node-version file changes, and WhyChanged reports the change after the check fails.</desc>
+  <rect width="1100" height="620" rx="8" fill="#111719"/>
+  <rect x="1" y="1" width="1098" height="618" rx="7" fill="none" stroke="#303a3d"/>
+  <path d="M1 44h1098" stroke="#303a3d"/>
+  <circle cx="24" cy="23" r="5" fill="#697477"/><circle cx="43" cy="23" r="5" fill="#697477"/><circle cx="62" cy="23" r="5" fill="#697477"/>
+  <text x="86" y="28" fill="#a4b0b2" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13">~/project — zsh</text>
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="17" fill="#dce5e3">
+    <text x="42" y="90" fill="#879795"># Start in a project with Node 22</text>
+    <text x="42" y="125"><tspan fill="#d4f36a">$</tspan> whychanged init</text>
+    <text x="42" y="157" fill="#9daaa8">Initialized WhyChanged for ~/project</text>
+    <text x="42" y="204"><tspan fill="#d4f36a">$</tspan> whychanged run -- sh -c 'test "$(cat .node-version)" = 22'</text>
+    <rect x="30" y="221" width="1040" height="31" rx="3" fill="#173b2c"/>
+    <text x="42" y="243" fill="#cde8d7">Command passed. Baseline saved locally. (exit 0)</text>
+    <text x="42" y="292" fill="#879795"># The project version file changes to 20</text>
+    <text x="42" y="327"><tspan fill="#d4f36a">$</tspan> printf '20\n' &gt; .node-version</text>
+    <text x="42" y="374"><tspan fill="#d4f36a">$</tspan> whychanged run -- sh -c 'test "$(cat .node-version)" = 22'</text>
+    <rect x="30" y="391" width="1040" height="31" rx="3" fill="#48272a"/>
+    <text x="42" y="413" fill="#f0d8d8">Command failed. Latest run: failed (exit 1)</text>
+    <text x="42" y="460"><tspan fill="#d4f36a">$</tspan> whychanged diff</text>
+    <text x="42" y="496" fill="#a4b0b2">Detected project changes</text>
+    <rect x="30" y="512" width="1040" height="31" rx="3" fill="#45391d"/>
+    <text x="42" y="534" fill="#eee3c1">.node-version                         changed</text>
+    <text x="42" y="578" fill="#a4b0b2">1 change detected. These changes may be relevant to the failure.</text>
+  </g>
+</svg>

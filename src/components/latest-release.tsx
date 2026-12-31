@@ -31,11 +31,11 @@ function useLatestRelease(): LatestRelease | null {
   return release;
 }
 
-export default function LatestReleaseLink() {
+export default function LatestReleaseLink({ variant = "default" }: { variant?: "default" | "compact" }) {
   const release = useLatestRelease();
 
   return release ? (
-    <p className="release-contributors">
+    <p className={variant === "compact" ? "latest-release-badge" : "release-contributors"}>
       Latest stable: <a href={release.url} target="_blank" rel="noreferrer">{release.tag} ↗</a>
     </p>
   ) : null;

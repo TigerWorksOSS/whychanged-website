@@ -7,6 +7,7 @@ import Link from "next/link";
 import { useState } from "react";
 import ThemeToggle from "@/components/theme-toggle";
 import LatestReleaseLink, { WindowsMsiDownload } from "@/components/latest-release";
+import SiteFooter from "@/components/site-footer";
 
 const repo = "https://github.com/TigerWorksOSS/whychanged";
 
@@ -127,20 +128,16 @@ export default function Home() {
               </a>
               <Link href="/docs">Read the docs →</Link>
             </div>
-          </div>
-          <TerminalDemo />
-        </section>
-        <section className="trust-strip" aria-label="Project links">
-          <div className="trust-inner">
-            <span className="trust-label">OPEN SOURCE · MIT LICENSE</span>
-            <div className="repo-badges">
-              <ExternalLink href={repo + "/stargazers"}>
-                GitHub stars
-              </ExternalLink>
-              <ExternalLink href={repo + "/releases"}>Releases</ExternalLink>
-              <ExternalLink href={repo + "/issues"}>Issues</ExternalLink>
+            <div className="hero-details">
+              <LatestReleaseLink variant="compact" />
+              <ul className="hero-qualities" aria-label="Project qualities">
+                <li>Open source · MIT</li>
+                <li>Local-first</li>
+                <li>No telemetry</li>
+              </ul>
             </div>
           </div>
+          <TerminalDemo />
         </section>
 
         <section className="section-wrap intro-section">
@@ -163,11 +160,10 @@ export default function Home() {
           </div>
           <div className="demo-image-wrap">
             <Image
-              src="/terminal-demo.gif"
-              alt="WhyChanged terminal demo: a tracked command succeeds, a project version file changes, and the later comparison reports that file"
+              src="/terminal-demo.svg"
+              alt="Terminal example in ~/project: a Node version check succeeds, then fails after .node-version changes, and WhyChanged reports that file as changed"
               width={1100}
               height={620}
-              unoptimized
               className="demo-image"
             />
           </div>
@@ -222,7 +218,6 @@ export default function Home() {
         <section id="install" className="section-wrap install-section">
           <div className="install-head">
             <h2>Install WhyChanged</h2>
-            <LatestReleaseLink />
           </div>
           <WindowsMsiDownload />
           <div className="install-grid">
@@ -252,7 +247,7 @@ export default function Home() {
               </div>
               <h3>Cargo</h3>
               <p>
-                Install the published crate. Requires Rust 1.85 or newer and a C
+                Install the published crate. Requires Rust 1.89 or newer and a C
                 compiler.
               </p>
               <div className="code-block">
@@ -268,7 +263,7 @@ export default function Home() {
               </a>
             </article>
           </div>
-          <p>On Windows x64, <a href="/docs#scoop">install WhyChanged with Scoop</a>.</p>
+          <p>On Windows, choose the <a href="/docs#windows-msi">recommended MSI</a>, <a href="/docs#scoop">Scoop</a>, or a portable x64 <a href="https://github.com/TigerWorksOSS/whychanged/releases/latest" target="_blank" rel="noreferrer">ZIP from the latest release</a>.</p>
           <div className="quickstart">
             <div className="quickstart-title">
               <span>THEN, WRAP A COMMAND</span>
@@ -293,16 +288,7 @@ export default function Home() {
           </div>
         </section>
       </div>
-      <footer className="site-footer">
-        <div className="footer-main">
-          <BrandLink />
-          <div className="footer-social">
-            <Link href="/docs">Docs</Link>
-            <Link href="/changelog">Changelog</Link>
-            <ExternalLink href={repo}>GitHub</ExternalLink>
-          </div>
-        </div>
-      </footer>
+      <SiteFooter />
     </main>
   );
 }
