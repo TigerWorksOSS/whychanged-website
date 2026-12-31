@@ -50,7 +50,6 @@ function ExternalLink({
   return (
     <a href={href} target="_blank" rel="noreferrer">
       {children}
-      <span aria-hidden="true"> ↗</span>
     </a>
   );
 }
@@ -126,7 +125,7 @@ export default function Home() {
               <a className="button button-primary" href="#install">
                 Install WhyChanged <span aria-hidden="true">↓</span>
               </a>
-              <Link href="/docs">Read the docs →</Link>
+              <Link href="/docs">Read the docs</Link>
             </div>
             <div className="hero-details">
               <LatestReleaseLink variant="compact" />
@@ -154,7 +153,7 @@ export default function Home() {
                 record a local baseline while it still works.
               </p>
               <Link className="text-link" href="/docs">
-                How comparisons work →
+                How comparisons work
               </Link>
             </div>
           </div>
@@ -237,7 +236,7 @@ export default function Home() {
                 <CopyCommand command="whychanged --version" />
               </div>
               <a href="/docs#homebrew">
-                Installation notes <span aria-hidden="true">↗</span>
+                Installation notes
               </a>
             </article>
             <article className="install-card">
@@ -259,7 +258,7 @@ export default function Home() {
                 <CopyCommand command="whychanged --version" />
               </div>
               <a href="/docs#cargo">
-                Requirements and details <span aria-hidden="true">↗</span>
+                Requirements and details
               </a>
             </article>
           </div>

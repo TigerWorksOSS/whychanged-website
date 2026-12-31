@@ -36,7 +36,7 @@ export default function LatestReleaseLink({ variant = "default" }: { variant?: "
 
   return release ? (
     <p className={variant === "compact" ? "latest-release-badge" : "release-contributors"}>
-      Latest stable: <a href={release.url} target="_blank" rel="noreferrer">{release.tag} ↗</a>
+      Latest stable: <a href={release.url} target="_blank" rel="noreferrer">{release.tag}</a>
     </p>
   ) : null;
 }
@@ -84,7 +84,7 @@ export function WindowsMsiDownload({ variant = "card" }: { variant?: "card" | "i
       </p>
       {actions}
       <a href="/docs#windows-msi">
-        Windows installation notes <span aria-hidden="true">↗</span>
+        Windows installation notes
       </a>
     </article>
   );

@@ -28,7 +28,7 @@ export default async function ChangelogPage() {
   const releases = await getReleases();
   return (
     <main>
-      <header className="site-header docs-header"><BrandLink /><nav className="site-nav"><Link href="/">Home</Link><Link href="/docs">Docs</Link><a href="https://github.com/TigerWorksOSS/whychanged/releases" target="_blank" rel="noreferrer">All releases ↗</a><ThemeToggle /></nav></header>
+      <header className="site-header docs-header"><BrandLink /><nav className="site-nav"><Link href="/">Home</Link><Link href="/docs">Docs</Link><a href="https://github.com/TigerWorksOSS/whychanged/releases" target="_blank" rel="noreferrer">All releases</a><ThemeToggle /></nav></header>
       <article className="docs-page changelog-page section-wrap">
         <p className="section-kicker">RELEASE NOTES · WHYCHANGED CLI</p>
         <h1>A record of<br /><em>what changed.</em></h1>
@@ -44,7 +44,7 @@ export default async function ChangelogPage() {
                 <h2>{release.tag}</h2>
                 <ReleaseNotes body={release.body} />
                 {historicalContributors[release.tag] && <p className="release-contributors">{release.tag === "v0.1.1" ? "Contributors: " : ""}{historicalContributors[release.tag]}</p>}
-                <a className="text-link" href={release.url} target="_blank" rel="noreferrer">Published release ↗</a>
+                <a className="text-link" href={release.url} target="_blank" rel="noreferrer">Published release</a>
                 {index === 0 && <p className="release-contributors">Install this version with the <Link href="/docs#install">Windows MSI, Scoop, Homebrew, Cargo, or portable Windows ZIP</Link>.</p>}
               </div>
             </section>
