@@ -1,4 +1,4 @@
-export const guideVersion = "v0.3.0";
+export const guideVersion = "v0.4.0";
 
 export const guides = {
   "php-composer": {

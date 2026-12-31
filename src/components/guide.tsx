@@ -39,7 +39,7 @@ export default function Guide({ slug, children }: { slug: GuideSlug; children: R
         <nav className="site-nav" aria-label="Site navigation">
           <Link href="/docs">Docs</Link>
           <Link href="/changelog">Changelog</Link>
-          <a href="https://github.com/TigerWorksOSS/whychanged">GitHub ↗</a>
+          <a href="https://github.com/TigerWorksOSS/whychanged">GitHub</a>
           <ThemeToggle />
         </nav>
       </header>
